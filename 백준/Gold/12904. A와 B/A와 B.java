@@ -7,22 +7,28 @@ public class Main {
 		StringBuilder sb = new StringBuilder();
 		String S = br.readLine();
 		String T = br.readLine();
-		List<Character> list = new ArrayList<>();
+		Deque<Character> deque = new ArrayDeque<>();
 		for (int i = 0; i < T.length(); i++) {
-			list.add(T.charAt(i));
+			deque.add(T.charAt(i));
 		}
 
-		for (int i = list.size() - 1; i >= S.length(); i--) {
-			if (list.get(i) == 'A') {
-				list.remove(i);
+		boolean reverse = false;
+		while (deque.size() > S.length()) {
+			char last;
+
+			if (!reverse) {
+				last = deque.removeLast();
 			} else {
-				list.remove(i);
-				Collections.reverse(list);
+				last = deque.removeFirst();
+			}
+
+			if (last == 'B') {
+				reverse = !reverse;
 			}
 		}
 
-		for (char c : list) {
-			sb.append(c);
+		while (!deque.isEmpty()) {
+			sb.append(reverse ? deque.pollLast() : deque.pollFirst());
 		}
 
 		System.out.println(S.equals(sb.toString()) ? 1 : 0);
